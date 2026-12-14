@@ -1,0 +1,770 @@
+[
+  {
+    "id": "B01",
+    "label": 0,
+    "reason": "企業調撥",
+    "inputs": [
+      {
+        "address": "B01S1",
+        "minute": 0,
+        "sats": 900000000
+      }
+    ]
+  },
+  {
+    "id": "B02",
+    "label": 0,
+    "reason": "商家結算",
+    "inputs": [
+      {
+        "address": "B02S1",
+        "minute": 0,
+        "sats": 400000000
+      },
+      {
+        "address": "B02S2",
+        "minute": 80,
+        "sats": 400000000
+      }
+    ]
+  },
+  {
+    "id": "B03",
+    "label": 1,
+    "reason": "情境標註異常",
+    "inputs": [
+      {
+        "address": "B03S1",
+        "minute": 0,
+        "sats": 77777778
+      },
+      {
+        "address": "B03S2",
+        "minute": 1,
+        "sats": 77777778
+      },
+      {
+        "address": "B03S3",
+        "minute": 2,
+        "sats": 77777778
+      },
+      {
+        "address": "B03S4",
+        "minute": 3,
+        "sats": 77777778
+      },
+      {
+        "address": "B03S5",
+        "minute": 4,
+        "sats": 77777778
+      },
+      {
+        "address": "B03S6",
+        "minute": 4,
+        "sats": 77777778
+      },
+      {
+        "address": "B03S7",
+        "minute": 5,
+        "sats": 77777778
+      },
+      {
+        "address": "B03S8",
+        "minute": 6,
+        "sats": 77777777
+      },
+      {
+        "address": "B03S9",
+        "minute": 7,
+        "sats": 77777777
+      }
+    ]
+  },
+  {
+    "id": "B04",
+    "label": 0,
+    "reason": "個人轉存",
+    "inputs": [
+      {
+        "address": "B04S1",
+        "minute": 0,
+        "sats": 600000000
+      }
+    ]
+  },
+  {
+    "id": "B05",
+    "label": 1,
+    "reason": "情境標註異常",
+    "inputs": [
+      {
+        "address": "B05S1",
+        "minute": 0,
+        "sats": 125000000
+      },
+      {
+        "address": "B05S2",
+        "minute": 20,
+        "sats": 125000000
+      },
+      {
+        "address": "B05S3",
+        "minute": 40,
+        "sats": 125000000
+      },
+      {
+        "address": "B05S4",
+        "minute": 60,
+        "sats": 125000000
+      }
+    ]
+  },
+  {
+    "id": "B06",
+    "label": 0,
+    "reason": "礦池撥款",
+    "inputs": [
+      {
+        "address": "B06S1",
+        "minute": 0,
+        "sats": 200000000
+      },
+      {
+        "address": "B06S2",
+        "minute": 45,
+        "sats": 200000000
+      }
+    ]
+  },
+  {
+    "id": "B07",
+    "label": 0,
+    "reason": "電商同時結帳",
+    "inputs": [
+      {
+        "address": "B07S1",
+        "minute": 0,
+        "sats": 47500000
+      },
+      {
+        "address": "B07S2",
+        "minute": 1,
+        "sats": 47500000
+      },
+      {
+        "address": "B07S3",
+        "minute": 3,
+        "sats": 47500000
+      },
+      {
+        "address": "B07S4",
+        "minute": 4,
+        "sats": 47500000
+      },
+      {
+        "address": "B07S5",
+        "minute": 5,
+        "sats": 47500000
+      },
+      {
+        "address": "B07S6",
+        "minute": 6,
+        "sats": 47500000
+      },
+      {
+        "address": "B07S7",
+        "minute": 8,
+        "sats": 47500000
+      },
+      {
+        "address": "B07S8",
+        "minute": 9,
+        "sats": 47500000
+      }
+    ]
+  },
+  {
+    "id": "B08",
+    "label": 0,
+    "reason": "定期收款",
+    "inputs": [
+      {
+        "address": "B08S1",
+        "minute": 0,
+        "sats": 116666667
+      },
+      {
+        "address": "B08S2",
+        "minute": 45,
+        "sats": 116666667
+      },
+      {
+        "address": "B08S3",
+        "minute": 90,
+        "sats": 116666666
+      }
+    ]
+  },
+  {
+    "id": "B09",
+    "label": 1,
+    "reason": "情境標註異常",
+    "inputs": [
+      {
+        "address": "B09S1",
+        "minute": 0,
+        "sats": 30000000
+      },
+      {
+        "address": "B09S2",
+        "minute": 1,
+        "sats": 30000000
+      },
+      {
+        "address": "B09S3",
+        "minute": 3,
+        "sats": 30000000
+      },
+      {
+        "address": "B09S4",
+        "minute": 4,
+        "sats": 30000000
+      },
+      {
+        "address": "B09S5",
+        "minute": 5,
+        "sats": 30000000
+      },
+      {
+        "address": "B09S6",
+        "minute": 7,
+        "sats": 30000000
+      },
+      {
+        "address": "B09S7",
+        "minute": 8,
+        "sats": 30000000
+      },
+      {
+        "address": "B09S8",
+        "minute": 9,
+        "sats": 30000000
+      },
+      {
+        "address": "B09S9",
+        "minute": 11,
+        "sats": 30000000
+      },
+      {
+        "address": "B09S10",
+        "minute": 12,
+        "sats": 30000000
+      }
+    ]
+  },
+  {
+    "id": "B10",
+    "label": 0,
+    "reason": "冷錢包調撥",
+    "inputs": [
+      {
+        "address": "B10S1",
+        "minute": 0,
+        "sats": 280000000
+      }
+    ]
+  },
+  {
+    "id": "B11",
+    "label": 1,
+    "reason": "情境標註異常",
+    "inputs": [
+      {
+        "address": "B11S1",
+        "minute": 0,
+        "sats": 26666667
+      },
+      {
+        "address": "B11S2",
+        "minute": 1,
+        "sats": 26666667
+      },
+      {
+        "address": "B11S3",
+        "minute": 2,
+        "sats": 26666667
+      },
+      {
+        "address": "B11S4",
+        "minute": 2,
+        "sats": 26666667
+      },
+      {
+        "address": "B11S5",
+        "minute": 3,
+        "sats": 26666667
+      },
+      {
+        "address": "B11S6",
+        "minute": 4,
+        "sats": 26666667
+      },
+      {
+        "address": "B11S7",
+        "minute": 5,
+        "sats": 26666666
+      },
+      {
+        "address": "B11S8",
+        "minute": 5,
+        "sats": 26666666
+      },
+      {
+        "address": "B11S9",
+        "minute": 6,
+        "sats": 26666666
+      }
+    ]
+  },
+  {
+    "id": "B12",
+    "label": 1,
+    "reason": "情境標註異常",
+    "inputs": [
+      {
+        "address": "B12S1",
+        "minute": 0,
+        "sats": 25000000
+      },
+      {
+        "address": "B12S2",
+        "minute": 1,
+        "sats": 25000000
+      },
+      {
+        "address": "B12S3",
+        "minute": 2,
+        "sats": 25000000
+      },
+      {
+        "address": "B12S4",
+        "minute": 3,
+        "sats": 25000000
+      },
+      {
+        "address": "B12S5",
+        "minute": 5,
+        "sats": 25000000
+      },
+      {
+        "address": "B12S6",
+        "minute": 6,
+        "sats": 25000000
+      },
+      {
+        "address": "B12S7",
+        "minute": 7,
+        "sats": 25000000
+      },
+      {
+        "address": "B12S8",
+        "minute": 8,
+        "sats": 25000000
+      }
+    ]
+  },
+  {
+    "id": "B13",
+    "label": 1,
+    "reason": "情境標註異常",
+    "inputs": [
+      {
+        "address": "B13S1",
+        "minute": 0,
+        "sats": 25714286
+      },
+      {
+        "address": "B13S2",
+        "minute": 1,
+        "sats": 25714286
+      },
+      {
+        "address": "B13S3",
+        "minute": 1,
+        "sats": 25714286
+      },
+      {
+        "address": "B13S4",
+        "minute": 2,
+        "sats": 25714286
+      },
+      {
+        "address": "B13S5",
+        "minute": 3,
+        "sats": 25714286
+      },
+      {
+        "address": "B13S6",
+        "minute": 3,
+        "sats": 25714285
+      },
+      {
+        "address": "B13S7",
+        "minute": 4,
+        "sats": 25714285
+      }
+    ]
+  },
+  {
+    "id": "B14",
+    "label": 0,
+    "reason": "活動售票批次收款",
+    "inputs": [
+      {
+        "address": "B14S1",
+        "minute": 0,
+        "sats": 20000000
+      },
+      {
+        "address": "B14S2",
+        "minute": 1,
+        "sats": 20000000
+      },
+      {
+        "address": "B14S3",
+        "minute": 2,
+        "sats": 20000000
+      },
+      {
+        "address": "B14S4",
+        "minute": 3,
+        "sats": 20000000
+      },
+      {
+        "address": "B14S5",
+        "minute": 3,
+        "sats": 20000000
+      },
+      {
+        "address": "B14S6",
+        "minute": 4,
+        "sats": 20000000
+      },
+      {
+        "address": "B14S7",
+        "minute": 5,
+        "sats": 20000000
+      },
+      {
+        "address": "B14S8",
+        "minute": 6,
+        "sats": 20000000
+      }
+    ]
+  },
+  {
+    "id": "B15",
+    "label": 1,
+    "reason": "情境標註異常",
+    "inputs": [
+      {
+        "address": "B15S1",
+        "minute": 0,
+        "sats": 13000000
+      },
+      {
+        "address": "B15S2",
+        "minute": 1,
+        "sats": 13000000
+      },
+      {
+        "address": "B15S3",
+        "minute": 2,
+        "sats": 13000000
+      },
+      {
+        "address": "B15S4",
+        "minute": 3,
+        "sats": 13000000
+      },
+      {
+        "address": "B15S5",
+        "minute": 4,
+        "sats": 13000000
+      },
+      {
+        "address": "B15S6",
+        "minute": 5,
+        "sats": 13000000
+      },
+      {
+        "address": "B15S7",
+        "minute": 6,
+        "sats": 13000000
+      },
+      {
+        "address": "B15S8",
+        "minute": 7,
+        "sats": 13000000
+      },
+      {
+        "address": "B15S9",
+        "minute": 8,
+        "sats": 13000000
+      },
+      {
+        "address": "B15S10",
+        "minute": 9,
+        "sats": 13000000
+      }
+    ]
+  },
+  {
+    "id": "B16",
+    "label": 1,
+    "reason": "情境標註異常",
+    "inputs": [
+      {
+        "address": "B16S1",
+        "minute": 0,
+        "sats": 16666667
+      },
+      {
+        "address": "B16S2",
+        "minute": 1,
+        "sats": 16666667
+      },
+      {
+        "address": "B16S3",
+        "minute": 2,
+        "sats": 16666667
+      },
+      {
+        "address": "B16S4",
+        "minute": 4,
+        "sats": 16666667
+      },
+      {
+        "address": "B16S5",
+        "minute": 5,
+        "sats": 16666666
+      },
+      {
+        "address": "B16S6",
+        "minute": 6,
+        "sats": 16666666
+      }
+    ]
+  },
+  {
+    "id": "B17",
+    "label": 0,
+    "reason": "社團收費",
+    "inputs": [
+      {
+        "address": "B17S1",
+        "minute": 0,
+        "sats": 18000000
+      },
+      {
+        "address": "B17S2",
+        "minute": 13,
+        "sats": 18000000
+      },
+      {
+        "address": "B17S3",
+        "minute": 25,
+        "sats": 18000000
+      },
+      {
+        "address": "B17S4",
+        "minute": 38,
+        "sats": 18000000
+      },
+      {
+        "address": "B17S5",
+        "minute": 50,
+        "sats": 18000000
+      }
+    ]
+  },
+  {
+    "id": "B18",
+    "label": 0,
+    "reason": "分次轉入",
+    "inputs": [
+      {
+        "address": "B18S1",
+        "minute": 0,
+        "sats": 40000000
+      },
+      {
+        "address": "B18S2",
+        "minute": 3,
+        "sats": 40000000
+      }
+    ]
+  },
+  {
+    "id": "B19",
+    "label": 0,
+    "reason": "商家收款",
+    "inputs": [
+      {
+        "address": "B19S1",
+        "minute": 0,
+        "sats": 23333334
+      },
+      {
+        "address": "B19S2",
+        "minute": 21,
+        "sats": 23333333
+      },
+      {
+        "address": "B19S3",
+        "minute": 42,
+        "sats": 23333333
+      }
+    ]
+  },
+  {
+    "id": "B20",
+    "label": 0,
+    "reason": "個人轉存",
+    "inputs": [
+      {
+        "address": "B20S1",
+        "minute": 0,
+        "sats": 60000000
+      }
+    ]
+  },
+  {
+    "id": "B21",
+    "label": 1,
+    "reason": "情境標註異常",
+    "inputs": [
+      {
+        "address": "B21S1",
+        "minute": 0,
+        "sats": 7142858
+      },
+      {
+        "address": "B21S2",
+        "minute": 1,
+        "sats": 7142857
+      },
+      {
+        "address": "B21S3",
+        "minute": 1,
+        "sats": 7142857
+      },
+      {
+        "address": "B21S4",
+        "minute": 2,
+        "sats": 7142857
+      },
+      {
+        "address": "B21S5",
+        "minute": 2,
+        "sats": 7142857
+      },
+      {
+        "address": "B21S6",
+        "minute": 3,
+        "sats": 7142857
+      },
+      {
+        "address": "B21S7",
+        "minute": 3,
+        "sats": 7142857
+      }
+    ]
+  },
+  {
+    "id": "B22",
+    "label": 0,
+    "reason": "捐款彙整",
+    "inputs": [
+      {
+        "address": "B22S1",
+        "minute": 0,
+        "sats": 5000000
+      },
+      {
+        "address": "B22S2",
+        "minute": 17,
+        "sats": 5000000
+      },
+      {
+        "address": "B22S3",
+        "minute": 34,
+        "sats": 5000000
+      },
+      {
+        "address": "B22S4",
+        "minute": 51,
+        "sats": 5000000
+      },
+      {
+        "address": "B22S5",
+        "minute": 69,
+        "sats": 5000000
+      },
+      {
+        "address": "B22S6",
+        "minute": 86,
+        "sats": 5000000
+      },
+      {
+        "address": "B22S7",
+        "minute": 103,
+        "sats": 5000000
+      },
+      {
+        "address": "B22S8",
+        "minute": 120,
+        "sats": 5000000
+      }
+    ]
+  },
+  {
+    "id": "B23",
+    "label": 0,
+    "reason": "多人分帳",
+    "inputs": [
+      {
+        "address": "B23S1",
+        "minute": 0,
+        "sats": 10000000
+      },
+      {
+        "address": "B23S2",
+        "minute": 4,
+        "sats": 10000000
+      },
+      {
+        "address": "B23S3",
+        "minute": 7,
+        "sats": 10000000
+      }
+    ]
+  },
+  {
+    "id": "B24",
+    "label": 1,
+    "reason": "情境標註異常",
+    "inputs": [
+      {
+        "address": "B24S1",
+        "minute": 0,
+        "sats": 10000000
+      },
+      {
+        "address": "B24S2",
+        "minute": 65,
+        "sats": 10000000
+      }
+    ]
+  }
+]

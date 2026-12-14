@@ -1,0 +1,1192 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BTC Flow｜比特幣入金覆核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f5;color:#173342;font:16px/1.6 system-ui}main,header>div{max-width:1170px;margin:auto;padding:20px}header{background:#102e40;color:white}header div,.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}b{font-size:18px}small,p{color:#536b79}header span{color:#9fe9da}h1{margin:4px 0;font-size:27px}h2{font-size:19px;margin:0 0 10px}button,select,textarea{font:inherit;border:1px solid #bfd0d6;border-radius:7px;background:white;color:inherit;padding:7px 12px;cursor:pointer}button:hover,button.on{color:white;background:#006d65;border-color:#006d65}section,article{background:white;border:1px solid #dde5e8;border-radius:14px;padding:19px;margin-top:15px;min-width:0}.grid{display:grid;grid-template-columns:1.23fr 1fr;gap:15px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}th,td{padding:9px 6px;border-bottom:1px solid #e5ecee}th{font-size:13px;color:#536b79}td:first-child,th:first-child{text-align:left}td button{border:0;padding:2px 7px;background:transparent;font-weight:650}tbody tr{cursor:pointer}tr.active,tr:hover{background:#e4f6f1}textarea{width:100%;margin:10px 0;cursor:text}.note{background:#eff8f6;color:#125f58;padding:12px;border-radius:8px;margin:12px 0}.scroll{overflow:auto}summary{cursor:pointer;color:#076d65}strong{color:#006d65}svg{width:100%;max-height:230px}details{margin-top:12px}#results{border-top:4px solid #007b70}#saved{color:#04645d} @media(max-width:850px){.grid{display:block}main{padding:10px}section,article{padding:12px}}
+select{appearance:none;padding-right:35px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M1 1L7 7L13 1' fill='none' stroke='%23173142' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center}#check{background:#113950;color:white}thead th{font-size:14px}tr.active{box-shadow:inset 3px 0 #008073}button.on{font-weight:600}header b{font-size:21px}svg{background:#f7fafb;border-radius:8px}#intro{color:#466574;font-size:14px}article{align-self:start}#results{overflow-wrap:anywhere} @media(max-width:650px){td,th{padding:8px 3px}table,thead th{font-size:14px}header>div,main{padding:14px}button{padding:7px 9px}#check{width:100%}article{scroll-margin-top:10px}}
+</style>
+<header><div><b>BTC Flow　比特幣入金覆核</b><span>區塊鏈應用設計　／　模擬資料</span></div></header>
+<main><div class="bar"><h1>今天先查哪十件？</h1><div><button id="download">下載交易圖</button> <button onclick="file.click()">匯入 JSON</button><input hidden type="file" id="file" accept=".json"></div></div>
+<p>切換排序，點選案件查看來源與時間。先記錄判斷，再對照模擬標籤。</p>
+<div class="bar"><label>資料集　<select id="dataset"><option value="B">課堂示範（24 件）</option><option value="T">獨立測試（40 件）</option><option value="U" disabled>匯入資料</option></select></label><span id="intro"></span></div><br>
+<div class="bar"><div><button id="money">僅看金額</button> <button id="flow">加入資金流</button> <button id="more">全部案件</button></div><button id="check">比較前十名</button></div>
+<div class="grid"><section><h2 id="caption"></h2><div class="scroll"><table><thead><tr><th>順位／案件</th><th>入金 BTC</th><th>來源地址</th><th>跨度（分）</th><th>分數</th></tr></thead><tbody id="rows"></tbody></table></div>
+<details><summary>分數怎麼算？</summary>金額分＝min(入金 BTC × 5, 30)。來源分＝min(不同來源地址數 × 5, 40)。時間分在至少兩個來源時，首末匯入相隔 ≤10 分鐘加 30 分，≤30 分鐘加 15 分，其餘 0 分。總分同分先看金額，再按編號。權重為教學假設，分數不代表機率。</details></section>
+<article><div id="info"></div><hr style="border:0;border-top:1px solid #dae5ea;margin:18px 0"><h2>人工覆核</h2><select aria-label="覆核判斷" id="decision"><option>待覆核</option><option>需進一步查證</option><option>暫無異常</option><option>資料不足</option></select><textarea aria-label="判斷依據" id="memo" placeholder="記錄判斷依據或待查資料…" rows="2"></textarea><button class="on" id="save">儲存判斷</button> <small id="saved"></small> <button id="exportNotes">匯出紀錄</button></article></div>
+<section hidden id="results"></section><p>模擬資料僅供教學。註記儲存在此瀏覽器，請勿輸入真實個資。每案為一個或多個來源地址匯至中繼地址，再由中繼地址入金。這是簡化的地址流向圖，省略手續費與找零。地址數不等於人數，轉帳無法證明共同控制，排名只供人工複查。</p></main>
+<script>
+const $=id=>document.getElementById(id)
+const sample=[
+[9,1,0,0,'企業調撥'],[8,2,80,0,'商家結算'],[7,9,7,1],[6,1,0,0,'個人轉存'],[5,4,60,1],[4,2,45,0,'礦池撥款'],[3.8,8,9,0,'電商同時結帳'],[3.5,3,90,0,'定期收款'],[3,10,12,1],[2.8,1,0,0,'冷錢包調撥'],[2.4,9,6,1],[2,8,8,1],[1.8,7,4,1],[1.6,8,6,0,'活動售票批次收款'],[1.3,10,9,1],[1,6,6,1],[0.9,5,50,0,'社團收費'],[0.8,2,3,0,'分次轉入'],[0.7,3,42,0,'商家收款'],[0.6,1,0,0,'個人轉存'],[0.5,7,3,1],[0.4,8,120,0,'捐款彙整'],[0.3,3,7,0,'多人分帳'],[0.2,2,65,1]
+].map(([btc,n,t,label,reason],i)=>{let id='B'+String(i+1).padStart(2,'0'),s=Math.round(btc*1e8);return {id,label,reason:reason||'情境標註異常',inputs:Array.from({length:n},(_,j)=>({address:id+'S'+(j+1),minute:Math.round(j*t/Math.max(1,n-1)),sats:Math.floor(s/n)+(j<s%n?1:0)}))}})
+const testData=[
+  {
+    "reason": "商家批次結算",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S04-0",
+        "minute": 0,
+        "sats": 45333334
+      },
+      {
+        "address": "S04-1",
+        "minute": 1,
+        "sats": 45333334
+      },
+      {
+        "address": "S04-2",
+        "minute": 2,
+        "sats": 45333333
+      },
+      {
+        "address": "S04-3",
+        "minute": 3,
+        "sats": 45333333
+      },
+      {
+        "address": "S04-4",
+        "minute": 4,
+        "sats": 45333333
+      },
+      {
+        "address": "S04-5",
+        "minute": 5,
+        "sats": 45333333
+      }
+    ],
+    "id": "T01"
+  },
+  {
+    "reason": "一般收款",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S25-0",
+        "minute": 0,
+        "sats": 30000000
+      }
+    ],
+    "id": "T02"
+  },
+  {
+    "reason": "一般收款",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S22-0",
+        "minute": 0,
+        "sats": 43000000
+      }
+    ],
+    "id": "T03"
+  },
+  {
+    "reason": "模擬異常匯集",
+    "label": 1,
+    "inputs": [
+      {
+        "address": "S31-0",
+        "minute": 0,
+        "sats": 10000000
+      },
+      {
+        "address": "S31-1",
+        "minute": 3,
+        "sats": 10000000
+      },
+      {
+        "address": "S31-2",
+        "minute": 6,
+        "sats": 10000000
+      },
+      {
+        "address": "S31-3",
+        "minute": 8,
+        "sats": 10000000
+      },
+      {
+        "address": "S31-4",
+        "minute": 11,
+        "sats": 10000000
+      },
+      {
+        "address": "S31-5",
+        "minute": 14,
+        "sats": 10000000
+      },
+      {
+        "address": "S31-6",
+        "minute": 16,
+        "sats": 10000000
+      },
+      {
+        "address": "S31-7",
+        "minute": 19,
+        "sats": 10000000
+      },
+      {
+        "address": "S31-8",
+        "minute": 22,
+        "sats": 10000000
+      }
+    ],
+    "id": "T04"
+  },
+  {
+    "reason": "一般收款",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S12-0",
+        "minute": 0,
+        "sats": 183000000
+      }
+    ],
+    "id": "T05"
+  },
+  {
+    "reason": "模擬異常匯集",
+    "label": 1,
+    "inputs": [
+      {
+        "address": "S32-0",
+        "minute": 0,
+        "sats": 28428572
+      },
+      {
+        "address": "S32-1",
+        "minute": 4,
+        "sats": 28428572
+      },
+      {
+        "address": "S32-2",
+        "minute": 7,
+        "sats": 28428572
+      },
+      {
+        "address": "S32-3",
+        "minute": 11,
+        "sats": 28428571
+      },
+      {
+        "address": "S32-4",
+        "minute": 15,
+        "sats": 28428571
+      },
+      {
+        "address": "S32-5",
+        "minute": 18,
+        "sats": 28428571
+      },
+      {
+        "address": "S32-6",
+        "minute": 22,
+        "sats": 28428571
+      }
+    ],
+    "id": "T06"
+  },
+  {
+    "reason": "企業資產調度",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S07-0",
+        "minute": 0,
+        "sats": 613000000
+      }
+    ],
+    "id": "T07"
+  },
+  {
+    "reason": "一般收款",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S20-0",
+        "minute": 0,
+        "sats": 333334
+      },
+      {
+        "address": "S20-1",
+        "minute": 7,
+        "sats": 333333
+      },
+      {
+        "address": "S20-2",
+        "minute": 14,
+        "sats": 333333
+      }
+    ],
+    "id": "T08"
+  },
+  {
+    "reason": "一般收款",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S19-0",
+        "minute": 0,
+        "sats": 196000000
+      }
+    ],
+    "id": "T09"
+  },
+  {
+    "reason": "一般收款",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S18-0",
+        "minute": 0,
+        "sats": 14500000
+      },
+      {
+        "address": "S18-1",
+        "minute": 37,
+        "sats": 14500000
+      }
+    ],
+    "id": "T10"
+  },
+  {
+    "reason": "模擬異常匯集",
+    "label": 1,
+    "inputs": [
+      {
+        "address": "S30-0",
+        "minute": 0,
+        "sats": 1500000
+      },
+      {
+        "address": "S30-1",
+        "minute": 2,
+        "sats": 1500000
+      },
+      {
+        "address": "S30-2",
+        "minute": 4,
+        "sats": 1500000
+      },
+      {
+        "address": "S30-3",
+        "minute": 6,
+        "sats": 1500000
+      }
+    ],
+    "id": "T11"
+  },
+  {
+    "reason": "企業資產調度",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S09-0",
+        "minute": 0,
+        "sats": 880000000
+      }
+    ],
+    "id": "T12"
+  },
+  {
+    "reason": "模擬異常匯集",
+    "label": 1,
+    "inputs": [
+      {
+        "address": "S33-0",
+        "minute": 0,
+        "sats": 22454546
+      },
+      {
+        "address": "S33-1",
+        "minute": 2,
+        "sats": 22454546
+      },
+      {
+        "address": "S33-2",
+        "minute": 4,
+        "sats": 22454546
+      },
+      {
+        "address": "S33-3",
+        "minute": 5,
+        "sats": 22454546
+      },
+      {
+        "address": "S33-4",
+        "minute": 7,
+        "sats": 22454546
+      },
+      {
+        "address": "S33-5",
+        "minute": 9,
+        "sats": 22454545
+      },
+      {
+        "address": "S33-6",
+        "minute": 11,
+        "sats": 22454545
+      },
+      {
+        "address": "S33-7",
+        "minute": 13,
+        "sats": 22454545
+      },
+      {
+        "address": "S33-8",
+        "minute": 14,
+        "sats": 22454545
+      },
+      {
+        "address": "S33-9",
+        "minute": 16,
+        "sats": 22454545
+      },
+      {
+        "address": "S33-10",
+        "minute": 18,
+        "sats": 22454545
+      }
+    ],
+    "id": "T13"
+  },
+  {
+    "reason": "一般收款",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S15-0",
+        "minute": 0,
+        "sats": 34200000
+      },
+      {
+        "address": "S15-1",
+        "minute": 18,
+        "sats": 34200000
+      },
+      {
+        "address": "S15-2",
+        "minute": 36,
+        "sats": 34200000
+      },
+      {
+        "address": "S15-3",
+        "minute": 54,
+        "sats": 34200000
+      },
+      {
+        "address": "S15-4",
+        "minute": 72,
+        "sats": 34200000
+      }
+    ],
+    "id": "T14"
+  },
+  {
+    "reason": "商家批次結算",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S00-0",
+        "minute": 0,
+        "sats": 48400000
+      },
+      {
+        "address": "S00-1",
+        "minute": 3,
+        "sats": 48400000
+      },
+      {
+        "address": "S00-2",
+        "minute": 6,
+        "sats": 48400000
+      },
+      {
+        "address": "S00-3",
+        "minute": 8,
+        "sats": 48400000
+      },
+      {
+        "address": "S00-4",
+        "minute": 11,
+        "sats": 48400000
+      }
+    ],
+    "id": "T15"
+  },
+  {
+    "reason": "一般收款",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S21-0",
+        "minute": 0,
+        "sats": 110000000
+      }
+    ],
+    "id": "T16"
+  },
+  {
+    "reason": "模擬異常慢速入金",
+    "label": 1,
+    "inputs": [
+      {
+        "address": "S38-0",
+        "minute": 0,
+        "sats": 138333334
+      },
+      {
+        "address": "S38-1",
+        "minute": 56,
+        "sats": 138333333
+      },
+      {
+        "address": "S38-2",
+        "minute": 113,
+        "sats": 138333333
+      }
+    ],
+    "id": "T17"
+  },
+  {
+    "reason": "一般收款",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S11-0",
+        "minute": 0,
+        "sats": 54000000
+      },
+      {
+        "address": "S11-1",
+        "minute": 5,
+        "sats": 54000000
+      },
+      {
+        "address": "S11-2",
+        "minute": 11,
+        "sats": 54000000
+      },
+      {
+        "address": "S11-3",
+        "minute": 16,
+        "sats": 54000000
+      }
+    ],
+    "id": "T18"
+  },
+  {
+    "reason": "模擬異常慢速入金",
+    "label": 1,
+    "inputs": [
+      {
+        "address": "S37-0",
+        "minute": 0,
+        "sats": 32500000
+      },
+      {
+        "address": "S37-1",
+        "minute": 32,
+        "sats": 32500000
+      },
+      {
+        "address": "S37-2",
+        "minute": 64,
+        "sats": 32500000
+      },
+      {
+        "address": "S37-3",
+        "minute": 96,
+        "sats": 32500000
+      }
+    ],
+    "id": "T19"
+  },
+  {
+    "reason": "一般收款",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S16-0",
+        "minute": 0,
+        "sats": 46000000
+      },
+      {
+        "address": "S16-1",
+        "minute": 10,
+        "sats": 46000000
+      },
+      {
+        "address": "S16-2",
+        "minute": 21,
+        "sats": 46000000
+      },
+      {
+        "address": "S16-3",
+        "minute": 31,
+        "sats": 46000000
+      }
+    ],
+    "id": "T20"
+  },
+  {
+    "reason": "一般收款",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S26-0",
+        "minute": 0,
+        "sats": 12800000
+      },
+      {
+        "address": "S26-1",
+        "minute": 30,
+        "sats": 12800000
+      },
+      {
+        "address": "S26-2",
+        "minute": 60,
+        "sats": 12800000
+      },
+      {
+        "address": "S26-3",
+        "minute": 89,
+        "sats": 12800000
+      },
+      {
+        "address": "S26-4",
+        "minute": 119,
+        "sats": 12800000
+      }
+    ],
+    "id": "T21"
+  },
+  {
+    "reason": "一般收款",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S23-0",
+        "minute": 0,
+        "sats": 136000000
+      }
+    ],
+    "id": "T22"
+  },
+  {
+    "reason": "商家批次結算",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S03-0",
+        "minute": 0,
+        "sats": 15000000
+      },
+      {
+        "address": "S03-1",
+        "minute": 1,
+        "sats": 15000000
+      },
+      {
+        "address": "S03-2",
+        "minute": 3,
+        "sats": 15000000
+      },
+      {
+        "address": "S03-3",
+        "minute": 4,
+        "sats": 15000000
+      },
+      {
+        "address": "S03-4",
+        "minute": 5,
+        "sats": 15000000
+      },
+      {
+        "address": "S03-5",
+        "minute": 7,
+        "sats": 15000000
+      },
+      {
+        "address": "S03-6",
+        "minute": 8,
+        "sats": 15000000
+      },
+      {
+        "address": "S03-7",
+        "minute": 9,
+        "sats": 15000000
+      },
+      {
+        "address": "S03-8",
+        "minute": 11,
+        "sats": 15000000
+      },
+      {
+        "address": "S03-9",
+        "minute": 12,
+        "sats": 15000000
+      }
+    ],
+    "id": "T23"
+  },
+  {
+    "reason": "企業資產調度",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S06-0",
+        "minute": 0,
+        "sats": 672000000
+      }
+    ],
+    "id": "T24"
+  },
+  {
+    "reason": "模擬異常慢速入金",
+    "label": 1,
+    "inputs": [
+      {
+        "address": "S36-0",
+        "minute": 0,
+        "sats": 241333334
+      },
+      {
+        "address": "S36-1",
+        "minute": 62,
+        "sats": 241333333
+      },
+      {
+        "address": "S36-2",
+        "minute": 124,
+        "sats": 241333333
+      }
+    ],
+    "id": "T25"
+  },
+  {
+    "reason": "企業資產調度",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S10-0",
+        "minute": 0,
+        "sats": 287333334
+      },
+      {
+        "address": "S10-1",
+        "minute": 59,
+        "sats": 287333333
+      },
+      {
+        "address": "S10-2",
+        "minute": 118,
+        "sats": 287333333
+      }
+    ],
+    "id": "T26"
+  },
+  {
+    "reason": "模擬異常匯集",
+    "label": 1,
+    "inputs": [
+      {
+        "address": "S35-0",
+        "minute": 0,
+        "sats": 18333334
+      },
+      {
+        "address": "S35-1",
+        "minute": 2,
+        "sats": 18333334
+      },
+      {
+        "address": "S35-2",
+        "minute": 4,
+        "sats": 18333334
+      },
+      {
+        "address": "S35-3",
+        "minute": 7,
+        "sats": 18333334
+      },
+      {
+        "address": "S35-4",
+        "minute": 9,
+        "sats": 18333333
+      },
+      {
+        "address": "S35-5",
+        "minute": 11,
+        "sats": 18333333
+      },
+      {
+        "address": "S35-6",
+        "minute": 13,
+        "sats": 18333333
+      },
+      {
+        "address": "S35-7",
+        "minute": 15,
+        "sats": 18333333
+      },
+      {
+        "address": "S35-8",
+        "minute": 17,
+        "sats": 18333333
+      },
+      {
+        "address": "S35-9",
+        "minute": 20,
+        "sats": 18333333
+      },
+      {
+        "address": "S35-10",
+        "minute": 22,
+        "sats": 18333333
+      },
+      {
+        "address": "S35-11",
+        "minute": 24,
+        "sats": 18333333
+      }
+    ],
+    "id": "T27"
+  },
+  {
+    "reason": "一般收款",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S17-0",
+        "minute": 0,
+        "sats": 118000000
+      }
+    ],
+    "id": "T28"
+  },
+  {
+    "reason": "模擬異常匯集",
+    "label": 1,
+    "inputs": [
+      {
+        "address": "S34-0",
+        "minute": 0,
+        "sats": 54250000
+      },
+      {
+        "address": "S34-1",
+        "minute": 1,
+        "sats": 54250000
+      },
+      {
+        "address": "S34-2",
+        "minute": 2,
+        "sats": 54250000
+      },
+      {
+        "address": "S34-3",
+        "minute": 3,
+        "sats": 54250000
+      }
+    ],
+    "id": "T29"
+  },
+  {
+    "reason": "模擬異常匯集",
+    "label": 1,
+    "inputs": [
+      {
+        "address": "S29-0",
+        "minute": 0,
+        "sats": 16333334
+      },
+      {
+        "address": "S29-1",
+        "minute": 4,
+        "sats": 16333334
+      },
+      {
+        "address": "S29-2",
+        "minute": 9,
+        "sats": 16333333
+      },
+      {
+        "address": "S29-3",
+        "minute": 13,
+        "sats": 16333333
+      },
+      {
+        "address": "S29-4",
+        "minute": 18,
+        "sats": 16333333
+      },
+      {
+        "address": "S29-5",
+        "minute": 22,
+        "sats": 16333333
+      }
+    ],
+    "id": "T30"
+  },
+  {
+    "reason": "商家批次結算",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S02-0",
+        "minute": 0,
+        "sats": 36700000
+      },
+      {
+        "address": "S02-1",
+        "minute": 2,
+        "sats": 36700000
+      },
+      {
+        "address": "S02-2",
+        "minute": 4,
+        "sats": 36700000
+      },
+      {
+        "address": "S02-3",
+        "minute": 6,
+        "sats": 36700000
+      },
+      {
+        "address": "S02-4",
+        "minute": 8,
+        "sats": 36700000
+      },
+      {
+        "address": "S02-5",
+        "minute": 9,
+        "sats": 36700000
+      },
+      {
+        "address": "S02-6",
+        "minute": 11,
+        "sats": 36700000
+      },
+      {
+        "address": "S02-7",
+        "minute": 13,
+        "sats": 36700000
+      },
+      {
+        "address": "S02-8",
+        "minute": 15,
+        "sats": 36700000
+      },
+      {
+        "address": "S02-9",
+        "minute": 17,
+        "sats": 36700000
+      }
+    ],
+    "id": "T31"
+  },
+  {
+    "reason": "商家批次結算",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S01-0",
+        "minute": 0,
+        "sats": 22333334
+      },
+      {
+        "address": "S01-1",
+        "minute": 7,
+        "sats": 22333334
+      },
+      {
+        "address": "S01-2",
+        "minute": 14,
+        "sats": 22333333
+      },
+      {
+        "address": "S01-3",
+        "minute": 20,
+        "sats": 22333333
+      },
+      {
+        "address": "S01-4",
+        "minute": 27,
+        "sats": 22333333
+      },
+      {
+        "address": "S01-5",
+        "minute": 34,
+        "sats": 22333333
+      }
+    ],
+    "id": "T32"
+  },
+  {
+    "reason": "一般收款",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S24-0",
+        "minute": 0,
+        "sats": 46333334
+      },
+      {
+        "address": "S24-1",
+        "minute": 3,
+        "sats": 46333333
+      },
+      {
+        "address": "S24-2",
+        "minute": 6,
+        "sats": 46333333
+      }
+    ],
+    "id": "T33"
+  },
+  {
+    "reason": "企業資產調度",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S05-0",
+        "minute": 0,
+        "sats": 166500000
+      },
+      {
+        "address": "S05-1",
+        "minute": 50,
+        "sats": 166500000
+      }
+    ],
+    "id": "T34"
+  },
+  {
+    "reason": "企業資產調度",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S08-0",
+        "minute": 0,
+        "sats": 146666667
+      },
+      {
+        "address": "S08-1",
+        "minute": 66,
+        "sats": 146666667
+      },
+      {
+        "address": "S08-2",
+        "minute": 133,
+        "sats": 146666666
+      }
+    ],
+    "id": "T35"
+  },
+  {
+    "reason": "一般收款",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S13-0",
+        "minute": 0,
+        "sats": 14600000
+      },
+      {
+        "address": "S13-1",
+        "minute": 8,
+        "sats": 14600000
+      },
+      {
+        "address": "S13-2",
+        "minute": 16,
+        "sats": 14600000
+      },
+      {
+        "address": "S13-3",
+        "minute": 23,
+        "sats": 14600000
+      },
+      {
+        "address": "S13-4",
+        "minute": 31,
+        "sats": 14600000
+      }
+    ],
+    "id": "T36"
+  },
+  {
+    "reason": "一般收款",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S27-0",
+        "minute": 0,
+        "sats": 12000000
+      },
+      {
+        "address": "S27-1",
+        "minute": 9,
+        "sats": 12000000
+      },
+      {
+        "address": "S27-2",
+        "minute": 18,
+        "sats": 12000000
+      },
+      {
+        "address": "S27-3",
+        "minute": 27,
+        "sats": 12000000
+      }
+    ],
+    "id": "T37"
+  },
+  {
+    "reason": "模擬異常匯集",
+    "label": 1,
+    "inputs": [
+      {
+        "address": "S28-0",
+        "minute": 0,
+        "sats": 2500000
+      },
+      {
+        "address": "S28-1",
+        "minute": 2,
+        "sats": 2500000
+      },
+      {
+        "address": "S28-2",
+        "minute": 3,
+        "sats": 2500000
+      },
+      {
+        "address": "S28-3",
+        "minute": 5,
+        "sats": 2500000
+      },
+      {
+        "address": "S28-4",
+        "minute": 7,
+        "sats": 2500000
+      },
+      {
+        "address": "S28-5",
+        "minute": 8,
+        "sats": 2500000
+      },
+      {
+        "address": "S28-6",
+        "minute": 10,
+        "sats": 2500000
+      },
+      {
+        "address": "S28-7",
+        "minute": 11,
+        "sats": 2500000
+      },
+      {
+        "address": "S28-8",
+        "minute": 13,
+        "sats": 2500000
+      },
+      {
+        "address": "S28-9",
+        "minute": 15,
+        "sats": 2500000
+      },
+      {
+        "address": "S28-10",
+        "minute": 16,
+        "sats": 2500000
+      },
+      {
+        "address": "S28-11",
+        "minute": 18,
+        "sats": 2500000
+      }
+    ],
+    "id": "T38"
+  },
+  {
+    "reason": "模擬異常慢速入金",
+    "label": 1,
+    "inputs": [
+      {
+        "address": "S39-0",
+        "minute": 0,
+        "sats": 607000000
+      }
+    ],
+    "id": "T39"
+  },
+  {
+    "reason": "一般收款",
+    "label": 0,
+    "inputs": [
+      {
+        "address": "S14-0",
+        "minute": 0,
+        "sats": 16000000
+      },
+      {
+        "address": "S14-1",
+        "minute": 13,
+        "sats": 16000000
+      },
+      {
+        "address": "S14-2",
+        "minute": 25,
+        "sats": 16000000
+      },
+      {
+        "address": "S14-3",
+        "minute": 38,
+        "sats": 16000000
+      }
+    ],
+    "id": "T40"
+  }
+];
+let data,list,mode='money',all=false,current,notes,key
+function loadGraph(d){
+if(!Array.isArray(d)||d.length<10||d.length>500||new Set(d.map(x=>x.id)).size!==d.length||!d.every(x=>typeof x.id==='string'&&/^[A-Z0-9-]{1,12}$/.test(x.id)&&[0,1].includes(x.label)&&typeof x.reason==='string'&&Array.isArray(x.inputs)&&x.inputs.length&&x.inputs.length<=100&&x.inputs.every(e=>typeof e.address==='string'&&/^[a-zA-Z0-9-]{1,24}$/.test(e.address)&&Number.isInteger(e.minute)&&e.minute>=0&&e.minute<1440&&Number.isInteger(e.sats)&&e.sats>0&&e.sats<=1e12)))throw Error()
+data=d;key='btc-v1-'+JSON.stringify(d);notes={};try{notes=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+list=d.map(x=>{let ts=x.inputs.map(e=>e.minute),n=new Set(x.inputs.map(e=>e.address)).size,t=Math.max(...ts)-Math.min(...ts),btc=x.inputs.reduce((a,e)=>a+e.sats,0)/1e8,a=Math.min(30,btc*5),b=Math.min(40,n*5),c=n<2?0:t<=10?30:t<=30?15:0;return {...x,n,t,btc,a,b,c,score:a+b+c}})
+$('intro').textContent='每日上限 10 件，切換案件前請先儲存。'
+$('results').hidden=true;all=false;render()
+}
+const rank=m=>list.slice().sort((x,y)=>(m==='flow'?y.score-x.score:0)||y.btc-x.btc||x.id.localeCompare(y.id))
+function render(id){
+let r=rank(mode).slice(0,all?list.length:10);current=r.find(x=>x.id===id)||r[0]
+for(let m of ['money','flow'])$(m).className=m===mode?'on':''
+$('more').textContent=all?'只看前十':'全部案件'
+$('caption').textContent=(mode==='money'?'金額排序':'資金流排序')+' · '+r.length+' 件'
+$('rows').innerHTML=r.map((x,i)=>`<tr class="${current===x?'active':''}"><td>${i+1} <button>${x.id}${notes[x.id]?' ✓':''}</button></td><td>${x.btc}</td><td>${x.n}</td><td>${x.t}</td><td>${mode==='money'?'—':+x.score.toFixed(4)}</td></tr>`).join('')
+Array.from($('rows').rows).forEach((el,i)=>el.onclick=()=>{render(r[i].id);if(innerWidth<=850)document.querySelector("article").scrollIntoView()})
+let x=current,k=Math.min(x.inputs.length,7)
+$('info').innerHTML=`<h2>${x.id}　入金 ${x.btc} BTC</h2><div class="note">${x.n} 個來源地址，首末相隔 ${x.t} 分鐘<br>金額 ${+x.a.toFixed(4)} ＋ 來源 ${x.b} ＋ 時間 ${x.c} ＝ <b>${+x.score.toFixed(4)}</b></div><svg viewBox="0 0 400 200">${x.inputs.slice(0,k).map((e,i)=>{let y=100+(i-(k-1)/2)*27;return `<path d="M107 ${y} L185 100" stroke="#50aa9f"/><text x="4" y="${y+5}" fill="#274958" font-size="13">${e.address.slice(0,11)}</text>`}).join('')}<rect x="177" y="80" width="78" height="40" rx="9" fill="#125e61"/><text x="200" y="106" fill="white">中繼</text><text x="265" y="106">⟶</text><rect x="299" y="80" width="95" height="40" rx="9" fill="#173342"/><text x="315" y="106" fill="white">平台入金</text></svg><details><summary>展開全部 ${x.inputs.length} 筆來源（圖示前 7 筆）</summary>${x.inputs.slice().sort((a,b)=>a.minute-b.minute).map(e=>`第 ${e.minute} 分　${e.address} → 中繼　${e.sats/1e8} BTC`).join('<br>')}</details>`
+$('decision').value=notes[x.id]?.decision||'待覆核';$('memo').value=notes[x.id]?.memo||'';$('saved').textContent=''
+}
+for(let m of ['money','flow'])$(m).onclick=()=>{mode=m;render()}
+$('more').onclick=()=>{all=!all;render(current.id)}
+$('save').onclick=()=>{notes[current.id]={decision:$('decision').value,memo:$('memo').value};render(current.id);try{localStorage.setItem(key,JSON.stringify(notes));$('saved').textContent='已存於本機'}catch{$('saved').textContent='僅本次有效，請匯出'}}
+function download(obj,name){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));a.download=name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('download').onclick=()=>download(data,'BTC-graph')
+$('exportNotes').onclick=()=>download(notes,'BTC-notes')
+$('file').onchange=async e=>{try{loadGraph(JSON.parse(await e.target.files[0].text()));$('dataset').value='U'}catch{alert('請依下載範例提供 10 至 500 件含標籤的匿名案件。')}e.target.value=''}
+$('check').onclick=()=>{
+let box=$('results');box.hidden=false;box.innerHTML='<h2>前十件命中率 · Precision@10</h2>'
+for(let m of ['money','flow']){
+let top=rank(m).slice(0,10),hit=top.filter(x=>x.label)
+box.innerHTML+='<h3>'+(m==='money'?'僅看金額':'加入資金流')+'　<strong>'+hit.length+'/10　'+hit.length*10+'%</strong></h3>命中　'+(hit.map(x=>x.id).join('、')||'無')
+for(let x of top.filter(x=>!x.label)){let p=document.createElement('p');p.textContent='誤報 '+x.id+' ｜ '+x.reason+'。'+(m==='money'?x.btc+' BTC 進入金額前十。':x.n+' 個來源、相隔 '+x.t+' 分鐘，來源及時間共 '+(x.b+x.c)+' 分，金額另加 '+(+x.a.toFixed(4))+' 分。');box.appendChild(p)}
+box.innerHTML+='<small>漏掉的異常　'+(list.filter(x=>x.label&&!top.includes(x)).map(x=>x.id).join('、')||'無')+'</small>'
+}
+const top=m=>rank(m).slice(0,10).filter(x=>x.label),A=top('money'),B=top('flow'),common=A.filter(x=>B.includes(x)),total=list.filter(x=>x.label).length
+let summary=document.createElement('div');summary.className='note';summary.textContent='全部 '+total+' 件標註異常中，金額排序找到 '+A.length+' 件，資金流排序找到 '+B.length+' 件。兩者共同命中 '+common.length+' 件。排名只代表複查順序。';box.children[0].after(summary)
+box.scrollIntoView({behavior:'smooth'})}
+$('dataset').onchange=e=>{mode='money';loadGraph(e.target.value==='B'?sample:testData)}
+loadGraph(sample)
+</script></html>
