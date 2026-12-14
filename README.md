@@ -4,6 +4,10 @@
 
 每天只能覆核十件入金時，加入來源地址數和匯集時間能否找到更多標註異常的案件？本專題以兩組合成交易圖比較排序結果，並讓審查員逐筆查看來源、記錄判斷。
 
+## 期末書面報告
+
+[線上閱讀 PDF](./BTC-Flow-report.pdf)　[下載 Word 版](https://zapeinthezone.github.io/BTC-Flow/BTC-Flow-report.docx)
+
 ## 快速體驗
 
 1. 開啟網站或直接用瀏覽器開啟 index.html，無須安裝套件。
